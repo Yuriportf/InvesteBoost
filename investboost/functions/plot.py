@@ -1,19 +1,13 @@
+
 import plotly.express as px
-from plotly.graph_objects import Figure
 from functions.data import download_data
 
-def plot_history(ticker: str) -> Figure:
+def plot_history(ticker: str):
 
     df = download_data(ticker)
 
-    print(df.head())
-    print(df.columns)
-    print(df.shape)
+    df = df.reset_index()
 
-    fig = px.line(
-        df,
-        x='Date',
-        y='Close'
-    )
+    fig = px.line(df, x='Date', y='Close', title=f'Histórico de {ticker}')
 
     return fig
